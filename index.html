@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Pentru tine ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffb6d9,#ff69b4,#ff2e88);
+    text-align:center;
+    overflow:hidden;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    max-width:520px;
+    margin:80px auto;
+    box-shadow:0 10px 40px rgba(0,0,0,0.25);
+    position:relative;
+    z-index:2;
+}
+
+h1,h2{ color:#ff2e88; }
+
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:15px;
+    margin:8px;
+    font-size:16px;
+    cursor:pointer;
+    background:#ff69b4;
+    color:white;
+    transition:.2s;
+}
+
+button:hover{
+    transform:scale(1.07);
+}
+
+.correct{background:#4caf50;}
+.wrong{background:#f44336;}
+
+input{
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+#noBtn{
+    position:absolute;
+}
+
+/* ❤️ inimioare */
+.heart{
+    position:fixed;
+    top:-20px;
+    font-size:20px;
+    animation:fall linear forwards;
+    z-index:1;
+}
+
+@keyframes fall{
+    to{ transform:translateY(110vh); }
+}
+
+#ytplayer{
+    position:fixed;
+    width:1px;
+    height:1px;
+    opacity:0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUZICĂ YOUTUBE (pune ID-ul corect al melodiei) -->
+<iframe
+id="ytplayer"
+src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&loop=1&playlist=VIDEO_ID"
+allow="autoplay">
+</iframe>
+
+<div class="box" id="content">
+    <h1>❤️ Pentru tine ❤️</h1>
+    <p>Un joc micuț pentru gagica mea 😏</p>
+    <button onclick="startQuiz()">Începe</button>
+</div>
+
+<script>
+
+/* ❤️ inimioare animate */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random()>0.5 ? "💗" : "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (3 + Math.random()*4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart,300);
+
+
+/* QUIZ */
+
+let step = 0;
+
+const questions = [
+
+{
+q:"Pe ce dată sunt născut? 😎",
+a:["14 ianuarie","15 ianuarie","16 ianuarie"],
+c:1
+},
+
+{
+q:"Ce rizz îți zic eu cel mai des? 😂",
+a:["Ești top","De unde ai ăla","Frumoaso"],
+c:1
+},
+
+{
+q:"Capsula mea preferată?",
+a:["vanilie","cherry","cola"],
+c:1
+}
+
+];
+
+
+function startQuiz(){
+    step = 0;
+    showQuestion();
+}
+
+function showQuestion(){
+    let data = questions[step];
+
+    let html = <h2>${data.q}</h2>;
+    data.a.forEach((ans,i)=>{
+        html += <button onclick="check(${i})">${ans}</button><br>;
+    });
+
+    content.innerHTML = html;
+}
+
+function check(i){
+    if(i === questions[step].c){
+        step++;
+        if(step < questions.length){
+            showQuestion();
+        } else {
+            deocheat();
+        }
+    } else {
+        alert("Greșit 😜 mai încearcă!");
+    }
+}
+
+
+/* 🔒 deocheat */
+
+function deocheat(){
+    content.innerHTML = `
+        <h2>🔒 Deocheat</h2>
+        <p>Parola secretă: cum îți zic eu când te alint? 😏</p>
+        <input id="pass">
+        <br><br>
+        <button onclick="checkPass()">Continuă</button>
+    `;
+}
+
+function checkPass(){
+    let val = pass.value.toLowerCase();
+
+    if(val.includes("iubita") || val.includes("baby") || val.includes("pisi") || val.includes("bubu")){
+        finalMessage();
+    } else {
+        alert("Nu-i asta 😆 mai încearcă!");
+    }
+}
+
+
+/* 💘 final */
+
+function finalMessage(){
+    content.innerHTML = `
+        <h1>💘</h1>
+        <h2>Vrei să fii Valentina mea Poarco? 😆🫶🏽</h2>
+        <button class="correct" onclick="alert('Știam eu 😎❤️')">DA</button>
+        <button id="noBtn" class="wrong">NU</button>
+    `;
+
+    let no = document.getElementById("noBtn");
+
+    no.onmouseover = () => {
+        no.style.top = Math.random()*80 + "vh";
+        no.style.left = Math.random()*80 + "vw";
+    };
+}
+
+</script>
+
+</body>
+</html>
